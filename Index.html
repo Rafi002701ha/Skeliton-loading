@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skeleton Loading Project</title>
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    /* Direct fallback design rule for when skeleton view is set to false */
+    .normal-fallback-text {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 5rem 0;
+      color: #64748b;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
 
+  <div class="product-grid" id="catalog-display-grid"></div>
+
+  <template id="skeleton-card-blueprint">
+    <div class="product-card">
+      
+      <div class="image-container">
+        <div class="skeleton skeleton-image-block"></div> 
+      </div>
+      
+      <div class="product-info">
+        <div class="skeleton skeleton-text skeleton-brand"></div>
+        <div class="skeleton skeleton-text skeleton-title"></div>
+      </div>
+      
+      <div class="product-details">
+        <div class="skeleton skeleton-text skeleton-price"></div>
+        <div class="skeleton skeleton-text skeleton-shipping"></div>
+        <div class="skeleton skeleton-text skeleton-button"></div>
+      </div>
+
+    </div>
+  </template>
+
+  <script>
+    const displayGrid = document.getElementById('catalog-display-grid');
+    const templateBlueprint = document.getElementById('skeleton-card-blueprint');
+
+    // =========================================================================
+    // CHANGE THIS VALUE TO TOGGLE THE WEBPAGE EFFECT:
+    let useSkeletonLoading = true;  // Set to 'true' for Skeleton, 'false' for Normal
+    // =========================================================================
+
+    function renderPageLayout() {
+      // Clear out the view box first
+      displayGrid.innerHTML = '';
+
+      if (useSkeletonLoading) {
+        // Run the skeleton block loop engine
+        for (let i = 0; i < 12; i++) {
+          const skeletonInstance = templateBlueprint.content.cloneNode(true);
+          displayGrid.appendChild(skeletonInstance);
+        }
+      } else {
+        // Render standard fallback view state
+        displayGrid.innerHTML = `
+          <div class="normal-fallback-text">
+            🔄 Loading assets in a standard background thread... (Grid remains empty)
+          </div>
+        `;
+      }
+    }
+
+    // Initialize layout setup instantly on execution mount
+    renderPageLayout();
+  </script>
+</body>
+</html>
